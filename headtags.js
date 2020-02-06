@@ -1,5 +1,7 @@
 const React = require('react');
 
+//TODO: remove the structured data and simplify this file
+
 const reduce = (obj, fn, init)=>Object.keys(obj).reduce((acc, key)=>fn(acc, obj[key], key), init);
 const map    = (obj, fn)=>Object.keys(obj).map((key)=>fn(obj[key], key));
 
