@@ -78,6 +78,10 @@ const HeadComponents = {
 	},
 	Script({ id='', src='', children='' }){
 		if(onServer) Storage.script.push({ id, src, children });
+		React.useEffect(()=>{
+			var script = document.createElement('script');
+			script.src = src;
+		}, [])
 		return null;
 	},
 	Meta({bulk, ...props}){
@@ -92,6 +96,23 @@ const HeadComponents = {
 		if(onServer) Object.assign(Storage.structuredData, processStructuredData(data));
 		return null;
 	},
+	Style({ children, href}){
+		if(onServer){
+
+		}
+		React.useEffect(()=>{
+			if(children){
+				var styleNode = document.createElement('style');
+				styleNode.type = "text/css";
+				var styleText = document.createTextNode(children);
+				styleNode.appendChild(styleText);
+				document.getElementsByTagName('head')[0].appendChild(styleNode);
+			}
+			//TODO: add link tag
+		}, [children, href]);
+
+		return null;
+	}
 };
 
 const HeadTags = {
